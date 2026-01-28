@@ -1,0 +1,84 @@
+-- Khai báo tên người dùng
+local myName = "liễu_hupvg"
+
+-- Giao diện phong cách Banana Hub (Vàng/Đen)
+local function CreateBananaNotify()
+    local ScreenGui = Instance.new("ScreenGui")
+    local MainFrame = Instance.new("Frame")
+    local UICorner = Instance.new("UICorner")
+    local Title = Instance.new("TextLabel")
+    local UserLabel = Instance.new("TextLabel")
+
+    ScreenGui.Parent = game.CoreGui
+    
+    MainFrame.Name = "BananaStyle"
+    MainFrame.Parent = ScreenGui
+    MainFrame.BackgroundColor3 = Color3.fromRGB(20, 20, 20) -- Nền tối
+    MainFrame.BorderSizePixel = 0
+    MainFrame.Position = UDim2.new(0.5, -125, 0, -100) -- Bắt đầu từ trên ẩn đi
+    MainFrame.Size = UDim2.new(0, 250, 0, 70)
+    MainFrame.ZIndex = 999
+
+    -- Bo góc và viền vàng
+    UICorner.CornerRadius = UDim.new(0, 10)
+    UICorner.Parent = MainFrame
+    local UIStroke = Instance.new("UIStroke")
+    UIStroke.Color = Color3.fromRGB(255, 255, 0) -- Màu vàng Banana
+    UIStroke.Thickness = 2
+    UIStroke.Parent = MainFrame
+
+    Title.Parent = MainFrame
+    Title.BackgroundTransparency = 1
+    Title.Size = UDim2.new(1, 0, 0.5, 0)
+    Title.Font = Enum.Font.GothamBold -- Font đậm
+    Title.Text = "BANANA HUB STYLE"
+    Title.TextColor3 = Color3.fromRGB(255, 255, 0)
+    Title.TextSize = 18
+
+    UserLabel.Parent = MainFrame
+    UserLabel.BackgroundTransparency = 1
+    UserLabel.Position = UDim2.new(0, 0, 0.5, 0)
+    UserLabel.Size = UDim2.new(1, 0, 0.4, 0)
+    UserLabel.Font = Enum.Font.GothamBold
+    UserLabel.Text = "Owner: " .. myName
+    UserLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+    UserLabel.TextSize = 14
+
+    -- Hiệu ứng trượt xuống
+    MainFrame:TweenPosition(UDim2.new(0.5, -125, 0, 50), "Out", "Back", 0.5, true)
+    task.wait(4)
+    MainFrame:TweenPosition(UDim2.new(0.5, -125, 0, -100), "In", "Linear", 0.5, true)
+    task.delay(0.5, function() ScreenGui:Destroy() end)
+end
+
+-- Chạy thông báo Banana
+task.spawn(CreateBananaNotify)
+
+repeat task.wait() until game:IsLoaded() and game.Players.LocalPlayer:FindFirstChild("DataLoaded")
+repeat task.wait(1) 
+until game.Players.LocalPlayer.Team ~= nil and game.Players.LocalPlayer.Character and game.Players.LocalPlayer.Character:FindFirstChild("HumanoidRootPart")
+
+-- Load các script hỗ trợ
+task.spawn(function()
+    loadstring(game:HttpGet("https://raw.githubusercontent.com/vinh129150/hack/refs/heads/main/Notify.lua"))()
+end)
+task.spawn(function()
+    loadstring(game:HttpGet("https://raw.githubusercontent.com/WhiteX1208/Scripts/refs/heads/main/CauTrom.luau"))()
+end)
+task.spawn(function()
+    loadstring(game:HttpGet("https://raw.githubusercontent.com/noguchihyuga/idk/refs/heads/main/abcyxz.lua"))()
+end)
+task.spawn(function()
+    loadstring(game:HttpGet("https://github.com/TlDinhKhoi/Util/raw/refs/heads/main/NotifyBloxKid.luau"))()
+end)
+task.spawn(function()
+    loadstring(game:HttpGet("https://luacrack.site/index.php/concacmaydaitoinach/raw/Notify"))()
+end)
+
+task.wait(1)
+
+-- Load script chính (Liễu Hub)
+task.spawn(function()
+    _G.UserName = myName 
+    loadstring(game:HttpGet("https://api.luarmor.net/files/v4/loaders/fc2058edca65e342a7a1a79b0b7eb127.lua"))()
+end)
